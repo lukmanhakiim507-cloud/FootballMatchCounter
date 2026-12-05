@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Match Counter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>FOOTBALL <span>MATCH</span></h1>
+        <div class="header-actions">
+            <div class="status">
+                <span class="status-dot"></span>
+                <span id="roleBadge">VIEWER MODE</span>
+            </div>
+            <button class="btn" id="authBtn">🔒 ADMIN LOGIN</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- SCOREBOARD -->
+        <section class="scoreboard">
+            <div class="team">
+                <div class="team-logo">A</div>
+                <input type="text" id="teamAName" value="TEAM ALPHA" readonly>
+                <small>HOME</small>
+            </div>
+
+            <div class="score-center">
+                <div class="match-status not-started" id="matchStatus">
+                    <span class="status-indicator"></span> NOT STARTED
+                </div>
+
+                <div class="score">
+                    <span id="scoreA">0</span>
+                    <span class="separator">:</span>
+                    <span id="scoreB">0</span>
+                </div>
+
+                <div class="timer" id="timer">00:00</div>
+                <p class="timer-label">MATCH TIME</p>
+            </div>
+
+            <div class="team">
+                <div class="team-logo team-b">B</div>
+                <input type="text" id="teamBName" value="TEAM BRAVO" readonly>
+                <small>AWAY</small>
+            </div>
+        </section>
+
+        <!-- MATCH CONTROLS (ADMIN ONLY) -->
+        <section class="controls" id="adminControls" style="display: none;">
+            <button class="btn start" id="startBtn">▶ START</button>
+            <button class="btn pause" id="pauseBtn">Ⅱ PAUSE</button>
+            <button class="btn undo" id="undoBtn">↶ UNDO</button>
+            <button class="btn reset" id="newBtn">NEW MATCH</button>
+            <button class="btn" id="editTeamBtn">EDIT TEAM</button>
+            <button class="btn" id="exportPdfBtn">📄 EXPORT PDF</button>
+            <button class="btn" id="activeHalfBadge" type="button" title="Klik untuk pindah Babak 1 / Babak 2" style="background:#16a34a; color:#fff; font-weight:800;">⏱️ BABAK 1</button>
+            <button class="btn" id="openSetupModalBtn" type="button" style="background:#0284c7; color:#fff; font-weight:700;">⚙️ SETUP API</button>
+        </section>
+
+        <!-- 2 KOLOM UTAMA: STATISTIK & MATCH EVENTS -->
+        <div class="dashboard-main-grid">
+
+            <!-- STATISTICS -->
+            <section class="statistics">
+                <div class="section-heading">
+                    <h2>STATISTICS</h2>
+                </div>
+
+                <div class="fotmob-card">
+                    <div class="possession-box">
+                        <div class="possession-title">Ball Possession</div>
+                        <div class="possession-bar">
+                            <div class="poss-segment poss-a" id="passBarA" style="width: 50%;">
+                                <span id="passSuccessA">50%</span>
+                            </div>
+                            <div class="poss-segment poss-b" id="passBarB" style="width: 50%;">
+                                <span id="passSuccessB">50%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fotmob-stats-list" id="fotmobStats"></div>
+                </div>
+            </section>
+
+            <!-- MATCH EVENTS -->
+            <section class="history">
+                <div class="section-heading">
+                    <h2>MATCH EVENTS</h2>
+                    <span id="eventCount">0 EVENTS</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TIME</th>
+                                <th>TEAM</th>
+                                <th>EVENT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eventList">
+                            <tr>
+                                <td colspan="3" class="empty">No match events yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- SAVED MATCHES HISTORY (ADMIN ONLY) -->
+        <section class="history saved-matches" id="savedMatchesSection" style="display: none;">
+            <div class="section-heading">
+                <h2>SAVED MATCHES</h2>
+                <button class="btn reset" id="clearHistoryBtn">CLEAR ALL</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DATE &amp; HALF</th>
+                            <th>MATCH &amp; SCORE</th>
+                            <th>DURATION</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="savedMatchList">
+                        <tr>
+                            <td colspan="4" class="empty">Belum ada pertandingan tersimpan</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        FOOTBALL MATCH COUNTER · OFFLINE VERSION
+    </footer>
+
+</div>
+
+<!-- LIBRARY OFFLINE JSPDF & AUTOTABLE -->
+<script src="js/jspdf.umd.min.js"></script>
+<script src="js/jspdf.plugin.autotable.min.js"></script>
+
+<script src="js/api.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>
